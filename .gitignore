@@ -1,0 +1,15 @@
+*.iml
+/gradle-8.11.1
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.jks
+*.keystore
+!signing/debug.keystore
+signing/*.properties

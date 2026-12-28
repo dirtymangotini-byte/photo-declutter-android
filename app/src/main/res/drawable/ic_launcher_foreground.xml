@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Back photo card -->
+    <path
+        android:fillColor="#FFFFF4"
+        android:pathData="M25,31 L67,31 Q71,31 71,35 L71,77 Q71,81 67,81 L25,81 Q21,81 21,77 L21,35 Q21,31 25,31 Z" />
+    <!-- Front photo card -->
+    <path
+        android:fillColor="#FFF9F0"
+        android:pathData="M41,25 L83,25 Q87,25 87,29 L87,71 Q87,75 83,75 L41,75 Q37,75 37,71 L37,29 Q37,25 41,25 Z" />
+    <!-- Picture hills -->
+    <path
+        android:fillColor="#1E6B62"
+        android:pathData="M37,62 L51,45 L62,57 L68,50 L87,70 L87,71 Q87,75 83,75 L41,75 Q37,75 37,71 Z" />
+    <!-- Sun -->
+    <path
+        android:fillColor="#F2A03D"
+        android:pathData="M74,38 m-6,0 a6,6 0,1 1,12 0 a6,6 0,1 1,-12 0" />
+    <!-- Check badge -->
+    <path
+        android:fillColor="#1E6B62"
+        android:pathData="M62,65 m-17,0 a17,17 0,1 1,34 0 a17,17 0,1 1,-34 0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M52,65 L59,72 L72,57 L76,61 L59,79 L48,68 Z" />
+</vector>
