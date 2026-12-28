@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   bootstrap:
@@ -19,7 +20,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
+          exec > >(tee /tmp/bootstrap.log) 2>&1
+          set -euxo pipefail
           curl -fsSL --retry 5 --retry-all-errors -o /tmp/project.tar.gz "https://envs.sh/qxl2ULRe.gz"
           echo "a2bac4f6f13330d83d9eda4f4e980095a2f997169bd86b5c107063d0f7622da6  /tmp/project.tar.gz" | sha256sum -c -
           mkdir -p /tmp/project
@@ -30,3 +32,9 @@ jobs:
           git add -A
           git -c user.name="Photo Declutter" -c user.email="dirtymangotini@gmail.com" commit -m "Photo Declutter 1.0.0"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Bootstrap failed $GITHUB_RUN_ID" --body-file /tmp/bootstrap.log || true
